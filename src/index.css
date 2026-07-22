@@ -1,0 +1,199 @@
+/* Custom Neon and Retro Arcade Styling for Void Vanguard */
+
+:root {
+  font-family: 'Orbitron', 'Inter', system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+  background-color: #03030c;
+  color: #ffffff;
+  overflow: hidden;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #0b0c20 0%, #03030c 100%);
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Scanline and Retro Overlay Effect */
+.retro-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  max-width: 800px;
+  max-height: 900px;
+  aspect-ratio: 8 / 9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 40px rgba(0, 243, 255, 0.15);
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  background-color: #020205;
+  overflow: hidden;
+}
+
+.retro-container::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Glassmorphism Panel style */
+.glass-panel {
+  background: rgba(8, 9, 32, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37),
+              0 0 15px rgba(0, 243, 255, 0.1) inset;
+  text-align: center;
+  max-width: 480px;
+  width: 85%;
+  z-index: 20;
+}
+
+/* Neon Text Effects */
+.neon-text-cyan {
+  color: #00f3ff;
+  text-shadow: 0 0 5px #00f3ff, 0 0 10px #00f3ff, 0 0 20px #00f3ff;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.neon-text-pink {
+  color: #ff007f;
+  text-shadow: 0 0 5px #ff007f, 0 0 10px #ff007f, 0 0 20px #ff007f;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.neon-text-gold {
+  color: #ffb700;
+  text-shadow: 0 0 5px #ffb700, 0 0 15px rgba(255, 183, 0, 0.6);
+  font-weight: 700;
+}
+
+/* Retro Arcade Font style */
+.arcade-font {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* High Score HUD */
+.hud-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 15;
+  background: linear-gradient(to bottom, rgba(3, 3, 12, 0.8) 0%, rgba(3, 3, 12, 0) 100%);
+  pointer-events: none;
+}
+
+.hud-item {
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+/* Sleek Neon Buttons */
+.neon-button {
+  background: transparent;
+  color: #00f3ff;
+  border: 2px solid #00f3ff;
+  padding: 0.8rem 2rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+  margin-top: 1.5rem;
+}
+
+.neon-button:hover {
+  background-color: #00f3ff;
+  color: #020205;
+  box-shadow: 0 0 20px #00f3ff, 0 0 40px rgba(0, 243, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.neon-button:active {
+  transform: translateY(1px);
+}
+
+/* Lives representation (hearts/ships) */
+.lives-container {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.heart-icon {
+  width: 16px;
+  height: 16px;
+  fill: #ff007f;
+  filter: drop-shadow(0 0 3px #ff007f);
+  display: inline-block;
+  animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Key Blink Animation for game instructions */
+.blink-text {
+  animation: blinker 1.2s linear infinite;
+}
+
+@keyframes blinker {
+  50% { opacity: 0; }
+}
+
+/* Layout centering for screen pages */
+.screen-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 18;
+}
