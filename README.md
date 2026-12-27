@@ -1,16 +1,45 @@
-# React + Vite
+# Void Vanguard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A retro space shooter built with React and the HTML5 Canvas. Shoot down waves of enemy ships, dodge their lasers and chase a high score.
 
-Currently, two official plugins are available:
+## Controls
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Key | Action |
+|---|---|
+| `←` / `→` or `A` / `D` | Steer the ship |
+| `Space` | Fire |
 
-## React Compiler
+## How it plays
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- You start with 3 lives. You lose one when a laser or ship hits you, or when an enemy gets past the bottom of the screen.
+- After a hit you are invulnerable for 1.5 seconds.
+- Basic enemies are worth 10 points. Oscillating enemies appear once you pass 40 points and are worth 20.
+- Enemies start shooting at 20 points. Spawn rate and speed increase with your score.
+- Your high score is saved in the browser's `localStorage`.
 
-## Expanding the Oxlint configuration
+## Run it locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+git clone https://github.com/iammsp-star/2d-game.git
+cd 2d-game
+npm install
+npm run dev
+```
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run Oxlint |
+
+## Project structure
+
+```
+src/
+├── components/   React UI: menus, HUD and the canvas wrapper
+├── entities/     Player, Enemy, Projectile, Particle
+└── game/         Engine, loop, input, collisions, object pool, sound
+```
+
+The game loop runs outside React and uses delta time, so speed does not depend on frame rate. Enemies, lasers and particles are recycled through an object pool. Sound effects are synthesized with the Web Audio API.
