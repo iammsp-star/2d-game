@@ -7,6 +7,7 @@ export class InputHandler {
     // Bind listeners
     this.keydownListener = this.onKeyDown.bind(this);
     this.keyupListener = this.onKeyUp.bind(this);
+    this.blurListener = this.reset.bind(this);
     
     this.start();
   }
@@ -14,11 +15,14 @@ export class InputHandler {
   start() {
     window.addEventListener('keydown', this.keydownListener);
     window.addEventListener('keyup', this.keyupListener);
+    // keyup never arrives if focus is lost mid-press, which would leave keys stuck
+    window.addEventListener('blur', this.blurListener);
   }
 
   stop() {
     window.removeEventListener('keydown', this.keydownListener);
     window.removeEventListener('keyup', this.keyupListener);
+    window.removeEventListener('blur', this.blurListener);
     this.keys = {};
   }
 
