@@ -11,23 +11,25 @@ export const CanvasEngine = ({
 }) => {
   const canvasRef = useRef(null);
   const engineRef = useRef(null);
+  const callbacksRef = useRef({ onScoreChange, onLivesChange, onGameOver });
+
+  // Keep the latest callbacks available without recreating the engine. The parent
+  // re-renders on every score/lives change and passes new function identities.
+  useEffect(() => {
+    callbacksRef.current = { onScoreChange, onLivesChange, onGameOver };
+  });
 
   useEffect(() => {
     if (!canvasRef.current) return;
 
     // Instantiate Vanilla JS Game Engine
     const engine = new GameEngine(canvasRef.current, {
-      onScoreChange,
-      onLivesChange,
-      onGameOver
+      onScoreChange: (score) => callbacksRef.current.onScoreChange(score),
+      onLivesChange: (lives) => callbacksRef.current.onLivesChange(lives),
+      onGameOver: (score) => callbacksRef.current.onGameOver(score)
     });
 
     engineRef.current = engine;
-
-    // Start playing if state is active on mount
-    if (gameState === 'PLAYING') {
-      engine.start();
-    }
 
     // Cleanup on unmount
     return () => {
@@ -36,7 +38,7 @@ export const CanvasEngine = ({
         engineRef.current = null;
       }
     };
-  }, [onScoreChange, onLivesChange, onGameOver]);
+  }, []);
 
   // Respond to React state changes (like user clicking Start/Play Again)
   useEffect(() => {
